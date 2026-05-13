@@ -1,0 +1,157 @@
+{% extends 'admins/adminbase.html' %}
+{% load static %}
+{% block contents %}
+
+<style>
+    .add-product-container {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        max-width: 800px;
+        margin: 20px auto;
+    }
+
+    .add-product-container h2 {
+        color: #295b8d;
+        margin-bottom: 30px;
+        text-align: center;
+        font-size: 2rem;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #333;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 1rem;
+        box-sizing: border-box;
+    }
+
+    .form-control:focus {
+        border-color: #295b8d;
+        outline: none;
+        box-shadow: 0 0 0 2px rgba(41, 91, 141, 0.2);
+    }
+
+    textarea.form-control {
+        height: 120px;
+        resize: vertical;
+    }
+
+    .btn-submit {
+        background-color: #295b8d;
+        color: white;
+        padding: 14px 28px;
+        border: none;
+        border-radius: 8px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        width: 100%;
+        transition: background-color 0.3s ease;
+        margin-top: 10px;
+    }
+
+    .btn-submit:hover {
+        background-color: #1e456b;
+    }
+
+    .row {
+        display: flex;
+        gap: 20px;
+    }
+
+    .col {
+        flex: 1;
+    }
+
+    @media (max-width: 600px) {
+        .row {
+            flex-direction: column;
+            gap: 0;
+        }
+    }
+</style>
+
+<div class="add-product-container">
+    <h2>Add New Product</h2>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label for="name">Product Name</label>
+            <input type="text" id="name" name="name" class="form-control" placeholder="Enter product name" required>
+        </div>
+
+        <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category" name="category" class="form-control" required>
+                <option value="">Select Category</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Fitness and Sports">Fitness and Sports</option>
+                <option value="Home Appliances">Home Appliances</option>
+            </select>
+        </div>
+
+        <div class="row">
+            <div class="col">
+                <div class="form-group">
+                    <label for="price">Base Price ($)</label>
+                    <input type="number" step="0.01" id="price" name="price" class="form-control" placeholder="299.99" required>
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-group">
+                    <label for="rating">Initial Rating</label>
+                    <input type="number" step="0.1" min="1" max="5" id="rating" name="rating" class="form-control" placeholder="4.5">
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col">
+                <div class="form-group">
+                    <label for="min_price">Min Price Label ($)</label>
+                    <input type="number" id="min_price" name="min_price" class="form-control" placeholder="50">
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-group">
+                    <label for="max_price">Max Price Label ($)</label>
+                    <input type="number" id="max_price" name="max_price" class="form-control" placeholder="1000">
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="default_time">Default Time on Page (sec)</label>
+            <input type="number" id="default_time" name="default_time" class="form-control" placeholder="120">
+        </div>
+
+        <div class="form-group">
+            <label for="description">Product Features (one per line)</label>
+            <textarea id="description" name="description" class="form-control" placeholder="High Resolution&#10;Waterproof&#10;1-Year Warranty"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="image">Product Image</label>
+            <input type="file" id="image" name="image" class="form-control" accept="image/*" required>
+        </div>
+
+        <button type="submit" class="btn-submit">Add Product</button>
+    </form>
+</div>
+
+{% endblock %}

@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Purchasing - Product Detail</title>
+    <!-- Use a font similar to Amazon's ember -->
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Reset */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Open Sans', Arial, sans-serif;
+            background-color: #ffffff;  /* Standard white background */
+            color: #0F1111;
+        }
+
+        /* Top Navigation Bar */
+        .navbar {
+            background-color: #131921;
+            color: #ffffff;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            font-size: 20px;
+            font-weight: 700;
+        }
+        .navbar span { color: #f3a847; margin-left: 5px; }
+
+        /* Secondary Nav (Subnav) */
+        .subnav {
+            background-color: #232f3e;
+            color: #ffffff;
+            padding: 8px 20px;
+            font-size: 14px;
+        }
+        .subnav a {
+            color: #fff;
+            text-decoration: none;
+            margin-right: 15px;
+        }
+
+        /* Main Container setup */
+        .category-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(600px, 1fr));
+            gap: 30px;
+        }
+
+        .container {
+            border: 1px solid #e7e7e7;
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            background-color: #fff;
+            height: 100%;
+        }
+
+        /* Responsive Layout - Vertical inside grid items */
+        .col-media {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 300px;
+            overflow: hidden;
+        }
+        .col-details {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        /* Image Styling */
+        .product-image {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 4px;
+        }
+
+        /* Title and Ratings */
+        .product-title {
+            font-size: 20px;
+            line-height: 28px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .rating-row {
+            color: #007185;
+            font-size: 14px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .rating-stars { 
+            color: #FFA41C; 
+            margin-right: 8px; 
+            font-size: 16px; 
+        }
+
+        /* Price Styling */
+        .price-row {
+            margin: 10px 0;
+            display: flex;
+            align-items: flex-start;
+        }
+        .price-symbol {
+            font-size: 14px;
+            padding-top: 4px;
+            color: #B12704;
+        }
+        .price-whole {
+            font-size: 28px;
+            font-weight: 500;
+            color: #B12704;
+        }
+
+        /* Separator and Descriptions */
+        hr {
+            border: 0;
+            border-top: 1px solid #e7e7e7;
+            margin: 15px 0;
+        }
+        .product-features {
+            font-size: 14px;
+            line-height: 20px;
+            padding-left: 20px;
+            color: #0F1111;
+            margin-bottom: 15px;
+            flex-grow: 1; /* Pushes the config box to the bottom */
+        }
+        .product-features li { margin-bottom: 6px; }
+
+        /* Configuration Form Area */
+        .config-box {
+            background-color: #f7fafa;
+            border: 1px solid #D5D9D9;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: auto;
+        }
+        .config-box h3 {
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: #0F1111;
+        }
+
+        /* Sliders and Inputs */
+        .input-group {
+            margin-bottom: 15px;
+        }
+        .input-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .slider-flex {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        input[type=range] {
+            flex: 1;
+            cursor: pointer;
+            accent-color: #007185;
+        }
+        .slider-val {
+            min-width: 50px;
+            font-weight: 700;
+            color: #007185;
+            text-align: right;
+        }
+        select {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #888C8C;
+            border-radius: 7px;
+            background-color: #F0F2F2;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 0 1px 2px rgba(15,17,17,.15);
+        }
+        select:focus { 
+            outline: none; 
+            border-color: #e77600; 
+            box-shadow: 0 0 3px rgba(228,121,17,.5); 
+        }
+
+        /* Action Buttons */
+        .btn-predict {
+            width: 100%;
+            background-color: #FFD814;
+            border: 1px solid #FCD200;
+            border-radius: 100px;
+            padding: 12px;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 2px 5px 0 rgba(213,217,217,.5);
+            margin-top: 15px;
+            transition: background-color 0.2s;
+        }
+        .btn-predict:hover {
+            background-color: #F7CA00;
+        }
+
+        /* Result Box */
+        .result-box {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 16px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+        .result-likely {
+            background-color: #e7f4e4;
+            color: #177114;
+            border: 1px solid #c9e3c5;
+        }
+        .result-unlikely {
+            background-color: #fce8e6;
+            color: #d93025;
+            border: 1px solid #fad2cf;
+        }
+
+        /* Comparison Table Styles */
+        .comparison-section {
+            max-width: 1400px;
+            margin: 30px auto 10px;
+            padding: 0 20px;
+        }
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background-color: #fff;
+            border: 1px solid #D5D9D9;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .comparison-table th, .comparison-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e7e7e7;
+        }
+        .comparison-table th {
+            background-color: #F0F2F2;
+            color: #0F1111;
+            font-weight: 700;
+        }
+        .comparison-table tr:hover {
+            background-color: #f7fafa;
+        }
+        .comparison-table .highlight {
+            color: #007185;
+            font-weight: 700;
+        }
+
+        /* Mobile specific adjustments */
+        @media screen and (max-width: 768px) {
+            .category-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- E-Commerce Navigation -->
+    <div class="navbar">
+        Customer<span>Purchasing</span>
+    </div>
+    <div class="subnav">
+        <!-- Add a button to show all categories -->
+        <a href="{% url 'UserHome' %}" style="margin-right: 25px; color: #f3a847; font-weight: 700;">← Home</a>
+        <a href="javascript:void(0);" onclick="filterCategory('All')" class="category-btn" style="font-weight: bold; border-bottom: 2px solid white; padding-bottom: 2px;">All</a>
+        
+        <!-- Loop through available categories to create buttons -->
+        {% for category in categorized_products.keys %}
+            <a href="javascript:void(0);" onclick="filterCategory('{{ category|escapejs }}')" class="category-btn">{{ category }}</a>
+        {% endfor %}
+
+        <a href="{% url 'index' %}" style="float: right; color: #f3a847; font-weight: 700;">Logout</a>
+    </div>
+
+
+    <!-- Script for category filtering -->
+    <script>
+        function filterCategory(categoryName) {
+            // Update active state on buttons
+            const btns = document.querySelectorAll('.category-btn');
+            btns.forEach(btn => {
+                if(btn.innerText === categoryName) {
+                    btn.style.fontWeight = 'bold';
+                    btn.style.borderBottom = '2px solid white';
+                    btn.style.paddingBottom = '2px';
+                } else {
+                    btn.style.fontWeight = 'normal';
+                    btn.style.borderBottom = 'none';
+                    btn.style.paddingBottom = '0';
+                }
+            });
+
+            // Show/Hide category wrapper sections
+            const categorySections = document.querySelectorAll('.category-section-wrapper');
+            categorySections.forEach(section => {
+                const sectionCategory = section.getAttribute('data-category');
+                if(categoryName === 'All' || sectionCategory === categoryName) {
+                    section.style.display = 'block';
+                } else {
+                    section.style.display = 'none';
+                }
+            });
+        }
+    </script>
+
+    <!-- Product Details Section -->
+    {% for category, products in categorized_products.items %}
+    <div class="category-section-wrapper" data-category="{{ category }}">
+        <div class="category-header" style="width: 100%; max-width: 1400px; margin: 40px auto 10px; padding: 0 20px;">
+            <h2 style="font-size: 28px; color: #0F1111; border-bottom: 2px solid #e7e7e7; padding-bottom: 10px;">{{ category }}</h2>
+        </div>
+
+        <div class="category-grid">
+            {% for product in products %}
+            <div class="container" id="product-container-{{ product.id }}">
+                <!-- Media Column -->
+                <div class="col-media">
+                    <img class="product-image" src="{{ product.image }}" alt="{{ product.title }}">
+                </div>
+
+                <!-- Details Column -->
+                <div class="col-details">
+                    <h1 class="product-title">{{ product.title }}</h1>
+                    
+                    <div class="rating-row">
+                        <span class="rating-stars">★★★★☆</span> 
+                        <span id="rating-display-{{ product.id }}">{% if submitted_product_id == product.id %}{{ request.POST.rating|default:product.default_rating }}{% else %}{{ product.default_rating }}{% endif %}</span> 
+                        <span style="margin: 0 5px;">|</span> 
+                        <span id="popularity-display-{{ product.id }}">{% if submitted_product_id == product.id %}{{ request.POST.time|default:product.default_time|add:"1000" }}{% else %}{{ product.default_time|add:"1000" }}{% endif %}</span> ratings
+                    </div>
+
+                    <hr>
+
+                    <div class="price-row">
+                        <span class="price-symbol">$</span>
+                        <span class="price-whole" id="price-display-{{ product.id }}">{% if submitted_product_id == product.id %}{{ request.POST.price|default:product.default_price }}{% else %}{{ product.default_price }}{% endif %}</span>
+                    </div>
+
+                    <ul class="product-features">
+                        {% for feature in product.features %}
+                        <li>{{ feature }}</li>
+                        {% endfor %}
+                    </ul>
+
+                    <!-- AI Config & Prediction Form -->
+                    <div class="config-box">
+                        <h3>Adjust AI Features to Predict customer's Purchase Decision</h3>
+                        
+                        <form method="POST" action="#product-container-{{ product.id }}">
+                            {% csrf_token %}
+                            <input type="hidden" name="product_id" value="{{ product.id }}">
+                            
+                            <div class="input-group">
+                                <label>Machine Learning Model</label>
+                                <select name="model_type">
+                                    <option value="Random Forest" {% if model_type == "Random Forest" %}selected{% endif %}>Random Forest Classifier</option>
+                                    <option value="Logistic Regression" {% if model_type == "Logistic Regression" %}selected{% endif %}>Logistic Regression</option>
+                                    <option value="Decision Tree" {% if model_type == "Decision Tree" %}selected{% endif %}>Decision Tree Classifier</option>
+                                </select>
+                            </div>
+
+                            <div class="input-group">
+                                <label>Product Price ($)</label>
+                                <div class="slider-flex">
+                                    <input type="range" name="price" min="{{ product.min_price }}" max="{{ product.max_price }}" step="1" 
+                                           value="{% if submitted_product_id == product.id %}{{ request.POST.price|default:product.default_price }}{% else %}{{ product.default_price }}{% endif %}" 
+                                           oninput="document.getElementById('price-val-{{ product.id }}').innerText='$'+this.value; document.getElementById('price-display-{{ product.id }}').innerText=this.value;">
+                                    <span class="slider-val" id="price-val-{{ product.id }}">${% if submitted_product_id == product.id %}{{ request.POST.price|default:product.default_price }}{% else %}{{ product.default_price }}{% endif %}</span>
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label>Discount Percentage (Coupon)</label>
+                                <select name="coupon">
+                                    <option value="0%" {% if submitted_product_id == product.id and request.POST.coupon == "0%" %}selected{% endif %}>No Discount (0%)</option>
+                                    <option value="10%" {% if submitted_product_id == product.id and request.POST.coupon == "10%" %}selected{% endif %}>10% Off</option>
+                                    <option value="20%" {% if submitted_product_id != product.id or request.POST.coupon == "20%" or not request.POST.coupon %}selected{% endif %}>20% Off</option>
+                                    <option value="30%" {% if submitted_product_id == product.id and request.POST.coupon == "30%" %}selected{% endif %}>30% Off</option>
+                                    <option value="50%" {% if submitted_product_id == product.id and request.POST.coupon == "50%" %}selected{% endif %}>50% Off</option>
+                                </select>
+                            </div>
+
+                            <div class="input-group">
+                                <label>Product Rating (Stars)</label>
+                                <div class="slider-flex">
+                                    <input type="range" name="rating" min="1.0" max="5.0" step="0.1" 
+                                           value="{% if submitted_product_id == product.id %}{{ request.POST.rating|default:product.default_rating }}{% else %}{{ product.default_rating }}{% endif %}" 
+                                           oninput="document.getElementById('rating-val-{{ product.id }}').innerText=this.value; document.getElementById('rating-display-{{ product.id }}').innerText=this.value;">
+                                    <span class="slider-val" id="rating-val-{{ product.id }}">{% if submitted_product_id == product.id %}{{ request.POST.rating|default:product.default_rating }}{% else %}{{ product.default_rating }}{% endif %}</span>
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label>Product Popularity (Time on Page constraint)</label>
+                                <div class="slider-flex">
+                                    <input type="range" name="time" min="10" max="600" step="1" 
+                                           value="{% if submitted_product_id == product.id %}{{ request.POST.time|default:product.default_time }}{% else %}{{ product.default_time }}{% endif %}" 
+                                           oninput="document.getElementById('time-val-{{ product.id }}').innerText=this.value + 's'; document.getElementById('popularity-display-{{ product.id }}').innerText=parseInt(this.value) + 1000;">
+                                    <span class="slider-val" id="time-val-{{ product.id }}">{% if submitted_product_id == product.id %}{{ request.POST.time|default:product.default_time }}{% else %}{{ product.default_time }}{% endif %}s</span>
+                                </div>
+                            </div>
+
+                            <!-- Hidden required ML inputs -->
+                            <input type="hidden" name="quantity" value="Buy 1 Get 1">
+                            <input type="hidden" name="cart" value="Yes">
+                            <input type="hidden" name="interaction" value="Monday 08 AM">
+                            <input type="hidden" name="device" value="Mobile">
+
+                            <button type="submit" class="btn-predict">Predict Purchase Decision</button>
+                            
+                            <div id="result-container-{{ product.id }}">
+                                {% if prob_percent and submitted_product_id == product.id|stringformat:"s" %}
+                                    <div class="result-box {% if prediction == 'Customer Likely to Purchase' %}result-likely{% else %}result-unlikely{% endif %}">
+                                        <div style="display: flex; align-items: center; gap: 10px;">
+                                            {% if prediction == 'Customer Likely to Purchase' %}
+                                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                                            {% else %}
+                                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+                                            {% endif %}
+                                            {{ prediction }}
+                                        </div>
+                                        <div style="font-size: 14px; margin-top: 5px; opacity: 0.9;">
+                                            Confidence Score: <span style="font-size: 18px; font-weight: 800;">{{ prob_percent }}%</span>
+                                        </div>
+                                    </div>
+                                {% endif %}
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const forms = document.querySelectorAll('form');
+            forms.forEach(form => {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const formData = new FormData(this);
+                    const productId = formData.get('product_id');
+                    const resultContainer = document.getElementById('result-container-' + productId);
+                    
+                    // Show loading state
+                    resultContainer.innerHTML = '<div class="result-box" style="background:#f0f2f2; color:#565959;">Predicting...</div>';
+
+                    fetch(window.location.href, {
+                        method: 'POST',
+                        body: formData,
+                        headers: {
+                            'X-Requested-With': 'XMLHttpRequest',
+                            'X-CSRFToken': formData.get('csrfmiddlewaretoken')
+                        }
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.error) {
+                            resultContainer.innerHTML = `<div class="result-box result-unlikely">${data.error}</div>`;
+                            return;
+                        }
+
+                        const isLikely = data.prediction === 'Customer Likely to Purchase';
+                        const icon = isLikely 
+                            ? '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>'
+                            : '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>';
+                        
+                        resultContainer.innerHTML = `
+                            <div class="result-box ${isLikely ? 'result-likely' : 'result-unlikely'}">
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    ${icon}
+                                    ${data.prediction}
+                                </div>
+                                <div style="font-size: 14px; margin-top: 5px; opacity: 0.9;">
+                                    Confidence Score: <span style="font-size: 18px; font-weight: 800;">${data.prob_percent}%</span>
+                                </div>
+                            </div>
+                        `;
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        resultContainer.innerHTML = '<div class="result-box result-unlikely">Error occurred during prediction.</div>';
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

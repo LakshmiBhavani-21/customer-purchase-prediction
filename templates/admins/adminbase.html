@@ -1,0 +1,153 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#326496">
+    <link rel="manifest" href="{% url 'pwa_manifest' %}">
+    <link rel="icon" href="{% static 'favicon.ico' %}" type="image/x-icon">
+    <link rel="apple-touch-icon" href="{% static 'img/icon-512.png' %}">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="PurchasingAdmin">
+
+    <title>Customer Purchasing Decision Admin Panel</title>
+    
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            {% comment %} background-color: #eef6fb; {% endcomment %}
+            color: #333;
+            background-image: url("{% static 'img/bg5.jpg' %}");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        header {
+            background-color: rgba(50, 100, 150, 0.85);
+            color: #fff;
+            padding: 25px 15px;
+            text-align: center;
+            border-bottom: 4px solid #295b8d;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+        }
+
+        nav {
+            background-color: rgba(255, 255, 255, 0.8);
+            border-bottom: 1px solid #ddd;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            margin: 0;
+            padding: 12px 0;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        nav ul li {
+            margin: 5px 10px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: black;
+            font-size: 0.9rem;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            background-color: rgba(255,255,255,0.5);
+            display: inline-block;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            background-color: #295b8d;
+            color: white;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px 0;
+            font-size: 0.9rem;
+            background-color: rgba(240, 240, 240, 0.85);
+            color: #555;
+            margin-top: 40px;
+            border-top: 1px solid #ddd;
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.4rem; }
+            nav ul { padding: 10px; }
+            nav ul li { margin: 4px; }
+            nav ul li a { font-size: 0.8rem; padding: 6px 10px; }
+            main { margin: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1> Customer Purchasing Decision Admin Panel</h1>
+</header>
+
+<nav>
+    <ul>
+        <li><a href="{% url 'adminhome' %}">Dashboard</a></li>
+        <li><a href="{% url 'add_product' %}">Add Product</a></li>
+        <li><a href="{% url 'view_products' %}">View Products</a></li>
+        <li><a href="{% url 'RegisterUsersView' %}">User Records</a></li>
+        <li><a href="{% url 'index' %}">Logout</a></li>
+    </ul>
+</nav>
+
+<main>
+    {% if messages %}
+        <div style="max-width: 1000px; margin: 10px auto; padding: 0 10px;">
+            {% for message in messages %}
+                <div style="padding: 15px; margin-bottom: 20px; border: 1px solid transparent; border-radius: 4px; 
+                    {% if message.tags == 'success' %} color: #3c763d; background-color: #dff0d8; border-color: #d6e9c6;
+                    {% elif message.tags == 'error' %} color: #a94442; background-color: #f2dede; border-color: #ebccd1;
+                    {% else %} color: #31708f; background-color: #d9edf7; border-color: #bce8f1; {% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% block contents %}
+    {% endblock %}
+</main>
+
+<script>
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register("{% url 'service_worker' %}")
+                .then(reg => console.log('Service Worker registered', reg))
+                .catch(err => console.log('Service Worker registration failed', err));
+        });
+    }
+</script>
+</body>
+</html>

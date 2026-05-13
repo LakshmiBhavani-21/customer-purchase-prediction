@@ -1,0 +1,178 @@
+{% extends 'users/userbase.html' %}
+{% block contents %}
+{% load static %}
+
+<style>
+    body {
+        font-family: 'Open Sans', Arial, sans-serif;
+        background-color: #f0f2f2;
+        margin: 0;
+        color: #0F1111;
+    }
+
+    .result-wrapper {
+        max-width: 1000px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
+
+    .result-container {
+        background-color: #ffffff;
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        border: 1px solid #D5D9D9;
+    }
+
+    h2 {
+        color: #0F1111;
+        font-size: 28px;
+        margin-bottom: 20px;
+        font-weight: 700;
+        text-align: center;
+    }
+
+    /* Comparison Table Styles */
+    .comparison-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 25px;
+        background-color: #fff;
+        border: 1px solid #D5D9D9;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+    .comparison-table th, .comparison-table td {
+        padding: 15px;
+        text-align: left;
+        border-bottom: 1px solid #e7e7e7;
+    }
+    .comparison-table th {
+        background-color: #F0F2F2;
+        color: #0F1111;
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 13px;
+        letter-spacing: 0.5px;
+    }
+    .comparison-table tr:last-child td {
+        border-bottom: none;
+    }
+    .comparison-table tr:hover {
+        background-color: #f7fafa;
+    }
+    .comparison-table .model-name {
+        color: #007185;
+        font-weight: 700;
+        font-size: 16px;
+    }
+    .metrics-value {
+        font-weight: 600;
+        color: #B12704; /* Amazon-style highlight color */
+    }
+
+    h4 {
+        margin-top: 25px;
+        color: #565959;
+        font-size: 14px;
+        text-transform: uppercase;
+    }
+
+    pre {
+        background-color: #f8f9f9;
+        padding: 15px;
+        border-radius: 6px;
+        overflow-x: auto;
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 13px;
+        border: 1px solid #e7e7e7;
+        margin-top: 10px;
+    }
+
+    .visualization-section {
+        text-align: center;
+        margin-top: 40px;
+        padding-top: 30px;
+        border-top: 1px solid #eee;
+    }
+    
+    .visualization-section h3 {
+        margin-bottom: 20px;
+        font-size: 20px;
+    }
+
+    .viz-img {
+        margin: 10px;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        border: 1px solid #ddd;
+        transition: transform 0.2s;
+        background: white;
+    }
+
+    .viz-img:hover {
+        transform: translateY(-5px);
+    }
+
+    .btn-repredict {
+        display: inline-block;
+        background-color: #FFD814;
+        border: 1px solid #FCD200;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(213,217,217,.5);
+        color: #0F1111;
+        padding: 10px 20px;
+        text-decoration: none;
+        font-weight: 600;
+        margin-top: 20px;
+    }
+    .btn-repredict:hover {
+        background-color: #F7CA00;
+    }
+</style>
+
+<div class="result-wrapper">
+    <div class="result-container">
+        <h2>Model Training Performance Analysis</h2>
+        
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Machine Learning Model</th>
+                    <th>Accuracy (%)</th>
+                    <th>ROC AUC Score</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for name, metrics in results.items %}
+                <tr>
+                    <td class="model-name">{{ name }}</td>
+                    <td class="metrics-value">{{ metrics.accuracy|floatformat:2 }}%</td>
+                    <td>{{ metrics.roc_auc|floatformat:4 }}</td>
+                    <td style="color: #177114;">● Successfully Trained</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% for name, metrics in results.items %}
+        <div class="report-section">
+            <h4>Detailed Report: {{ name }}</h4>
+            <pre>{{ metrics.report }}</pre>
+        </div>
+        {% endfor %}
+
+        <div class="visualization-section">
+            <h3>Diagnostic Visualizations (Random Forest)</h3>
+            <img src="{% static 'confusion_matrix.png' %}" class="viz-img" width="450" alt="Confusion Matrix">
+            <img src="{% static 'roc_curve.png' %}" class="viz-img" width="450" alt="ROC Curve">
+            
+            <div style="margin-top: 30px;">
+                <a href="{% url 'predict' %}" class="btn-repredict">Go to Predictions →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

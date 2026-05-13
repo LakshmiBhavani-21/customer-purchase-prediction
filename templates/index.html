@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% block contents %} 
+<style>
+    .hero-section {
+        padding: 60px 0;
+        text-align: left;
+    }
+    .hero-title {
+        font-size: 42px;
+        font-weight: 800;
+        color: #0F1111;
+        margin-bottom: 20px;
+        line-height: 1.2;
+    }
+    .hero-subtitle {
+        font-size: 18px;
+        color: #565959;
+        max-width: 800px;
+        line-height: 1.6;
+        margin-bottom: 35px;
+    }
+    .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+        margin-top: 50px;
+    }
+    .feature-card {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        border: 1px solid #D5D9D9;
+        transition: transform 0.2s;
+    }
+    .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .feature-card h3 {
+        font-size: 20px;
+        margin-bottom: 15px;
+        color: #007185;
+    }
+    .feature-card p {
+        font-size: 14px;
+        color: #565959;
+        line-height: 1.5;
+    }
+</style>
+
+<div class="hero-section">
+    <h1 class="hero-title">Prediction on Customer’s Purchasing Decision <br>based on Machine Learning</h1>
+    <p class="hero-subtitle">
+        Analyze customer behavior on e-commerce platforms using state-of-the-art machine learning. 
+        Our system leverages Random Forest, Decision Tree, and Logistic Regression to provide 
+        unparalleled insights into purchasing patterns and discount effectiveness.
+    </p>
+    
+    <a href="{% url 'UserLogin' %}" class="btn btn-amazon" style="font-size: 18px; padding: 12px 40px;">Get Started Now</a>
+
+    <div class="feature-grid">
+        <div class="feature-card">
+            <h3>Multi-Model Analysis</h3>
+            <p>Compare various classification models to find the most accurate predictor for your specific product category.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Discount Sensitivity</h3>
+            <p>Deep dive into how coupon levels and quantity discounts influence a customer's likelihood to buy.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Real-time Predictions</h3>
+            <p>Adjust product features on the fly and see instant predictions with probability percentages.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

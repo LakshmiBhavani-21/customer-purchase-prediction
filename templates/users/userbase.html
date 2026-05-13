@@ -1,0 +1,122 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#131921">
+    <link rel="manifest" href="{% url 'pwa_manifest' %}">
+    <link rel="icon" href="{% static 'favicon.ico' %}" type="image/x-icon">
+    <link rel="apple-touch-icon" href="{% static 'img/icon-512.png' %}">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="PurchasingApp">
+    
+    <title>Customer Purchasing - Dashboard</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            display: flex;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f0f2f2;
+            color: #0F1111;
+            font-family: 'Open Sans', Arial, sans-serif;
+        }
+        .sidebar {
+            min-width: 260px;
+            background-color: #131921;
+            padding: 30px 20px;
+            position: fixed;
+            height: 100%;
+            z-index: 1000;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+        }
+        .sidebar h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 40px;
+            line-height: 1.2;
+            text-align: center;
+        }
+        .sidebar h2 span {
+            color: #f3a847;
+        }
+        .nav flex-column {
+            list-style: none;
+            padding: 0;
+        }
+        .nav-link {
+            margin-bottom: 8px;
+            color: #ffffff;
+            padding: 12px 15px;
+            border-radius: 8px;
+            transition: all 0.3s;
+            font-weight: 600;
+            font-size: 15px;
+            display: block;
+            text-decoration: none !important;
+        }
+        .nav-link:hover, .nav-link.active {
+            background-color: #232f3e;
+            color: #f3a847;
+            padding-left: 20px;
+        }
+        .main-content {
+            flex-grow: 1;
+            margin-left: 260px;
+            padding: 40px;
+            width: calc(100% - 260px);
+        }
+        h1, h2, h3 {
+            color: #0F1111;
+            font-weight: 700;
+        }
+
+        /* Mobile Optimization */
+        @media (max-width: 768px) {
+            body { flex-direction: column; }
+            .sidebar {
+                min-width: 100%;
+                height: auto;
+                position: relative;
+                padding: 20px;
+                box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            }
+            .sidebar h2 { margin-bottom: 20px; text-align: center; font-size: 20px; }
+            .nav.flex-column { flex-direction: row !important; flex-wrap: wrap; justify-content: center; }
+            .nav-link { margin: 4px; padding: 10px 15px; font-size: 14px; background-color: #232f3e; border: 1px solid #3a4553; }
+            .main-content { margin-left: 0; width: 100%; padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Customer<span>Purchasing</span></h2>
+    <div class="nav flex-column">
+        <a class="nav-link" href="{% url 'UserHome' %}">Home</a>
+        <a class="nav-link" href="{% url 'train_model' %}">Training</a>
+        <a class="nav-link" href="{% url 'predict' %}">Prediction</a>
+        <a class="nav-link" href="{% url 'index' %}">Logout</a>
+    </div>
+</div>
+
+<div class="main-content">
+    {% block contents %}
+    {% endblock %}
+</div>
+
+<script>
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register("{% url 'service_worker' %}")
+                .then(reg => console.log('Service Worker registered', reg))
+                .catch(err => console.log('Service Worker registration failed', err));
+        });
+    }
+</script>
+</body>
+</html>

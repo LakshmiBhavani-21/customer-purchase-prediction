@@ -1,0 +1,93 @@
+{% extends 'users/userbase.html' %}
+
+{% block contents %}
+{% load static %}
+
+<style>
+    .welcome-section {
+        padding: 20px 0;
+    }
+    .welcome-card {
+        background: white;
+        padding: 40px;
+        border-radius: 12px;
+        border: 1px solid #D5D9D9;
+        margin-bottom: 30px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    .welcome-card h2 {
+        font-size: 32px;
+        color: #0F1111;
+        margin-bottom: 20px;
+        border-bottom: 2px solid #FFD814;
+        display: inline-block;
+        padding-bottom: 5px;
+    }
+    .welcome-card p {
+        font-size: 16px;
+        color: #565959;
+        line-height: 1.8;
+    }
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+    }
+    .stat-box {
+        background: #F8F9F9;
+        padding: 25px;
+        border-radius: 8px;
+        border: 1px solid #D5D9D9;
+        text-align: center;
+    }
+    .stat-box h3 {
+        font-size: 18px;
+        color: #007185;
+        margin-bottom: 10px;
+    }
+    .stat-box .count {
+        font-size: 24px;
+        font-weight: 700;
+        color: #B12704;
+    }
+</style>
+
+<div class="welcome-section">
+    <div class="welcome-card">
+        <h2>Welcome back, {{ request.session.username|default:"" }}!</h2>
+        <p>
+            You are now logged into the AI-Powered Customer Purchasing Analysis Dashboard. 
+            Our advanced machine learning models (Random Forest, Decision Tree, Logistic Regression) 
+            are ready to analyze product features and predict purchasing decisions with high accuracy.
+        </p>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-box">
+            <h3>Active Models</h3>
+            <p class="count">3</p>
+        </div>
+        <div class="stat-box">
+            <h3>Analysis Depth</h3>
+            <p class="count">Deep</p>
+        </div>
+        <div class="stat-box">
+            <h3>Prediction Status</h3>
+            <p class="count" style="color: #177114;">Ready</p>
+        </div>
+    </div>
+    
+    <div class="welcome-card" style="margin-top: 30px;">
+        <h3 style="margin-bottom: 15px; color: #0F1111;">Getting Started</h3>
+        <p>
+            Navigate to the <strong>Training</strong> page to see the latest model performance metrics 
+            or go directly to the <strong>Prediction</strong> page to start analyzing individual product 
+            parameters like price, rating, and popularity.
+        </p>
+        <div style="margin-top: 20px;">
+            <a href="{% url 'predict' %}" class="btn-amazon" style="display: inline-block; text-decoration: none;">Start Predicting →</a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
