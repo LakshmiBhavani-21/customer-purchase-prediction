@@ -1,7 +1,7 @@
 # Customer Purchase Prediction
 
 ## Overview
-This project uses Machine Learning techniques to predict customer purchasing decisions based on customer behavior and data analysis.
+This project uses Machine Learning techniques to predict customer's purchasing decisions based on customer behavior and data analysis.
 
 ## Features
 - Data preprocessing and cleaning
